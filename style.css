@@ -1,0 +1,7 @@
+h1{
+    font-size: 1cm; 
+    color: red
+}
+h1, h2, p {
+    text-align: center;
+}
