@@ -1,7 +1,48 @@
-h1{
-    font-size: 1cm; 
-    color: red
+body {
+    display: grid;
+    grid-template-columns: 1cm 1fr;
+    grid-template-rows: auto 1fr;
+    margin: 8px;
 }
-h1, h2, p {
+
+header {
+    grid-column: 1 / -1;
+    grid-row: 1;
+}
+
+h1 {
+    margin: 0;
     text-align: center;
+    font-size: 2em;
+    font-family: 'Courier New', Courier, monospace;
+    color: skyblue;
+    text-shadow: 2px 2px 2px white;
+    background-image: url('cloudsbg.gif');
+    background-size: 50cm;
+}
+
+aside {
+    grid-column: 1;
+    grid-row: 1 / -1;
+    z-index: -1;
+}
+
+aside img {
+    display: block;
+    width: 1cm;
+    height: 50cm;
+    object-fit: cover;
+}
+
+main {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+p {
+    text-align: center;
+    font-size: 1em;
+    font-family: 'Courier New', Courier, monospace;
+    color: skyblue;
+    text-shadow: 2px 2px 2px white;
 }
