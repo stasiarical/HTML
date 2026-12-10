@@ -8,14 +8,127 @@
     <link rel="icon" type="image/png" href="cloud.png"
 </head>
 <body>
-    <header>
-        <h1>hello ! ! !</h1>
-    </header>
     <main>
-         <p>i am <B>STASERICAL ! ! !</B></p>
-         <p>but you can also call me</p>
-         <p><B>stasia</B>, <B>stas</B>, <B>staser</B>, <B>stats</B>, and mhatever else you make up
-         </p>
+        <h1 class="header" id="stick">hello ! ! !</h1>
+             <p>i am <B>STASERICAL ! ! !</B></p>
+             <p>but you can also call me</p>
+             <p><B>stasia</B>, <B>stas</B>, <B>staser</B>, <B>stats</B>, and mhatever else you make up</p>
+             <p>i am <b>female</b>(she/her), still a <b>minor</b>, and i am from germany.</p>
+        <h1 class="dni" id="stick">my dni criteria</h1>
+             <p class="criteria"><b>weirdos</b>, <b>racists</b>, <b>pedos</b>, <b>creeps</b>, <b>lolicons</b>(this includes people who like shit like blue archive),
+             <p class="criteria"><b>homophobes</b>, <b>transphones</b>, <b>xenophobes</b>, and every other people-phobes</p>
+             <p class="criteria">any mf that is <b>SO</b> devoted to their fandom to the point it gets beyond annoying/borderline weird (for example the deltarune fans who tried to cancel toby fox cus he wasnt lgbtq??????????)</p>
+        <h1 class="header" id="stick">my interests ! ! !</h1>
+             <p class="likes">i like <b>parkour</b> (both legacy and reborn) ((i like them the most))</p>
+             <p class="likes">i like <b>dream game</b> (100% besides unob badges) ((including the hidden "i survived badge)) (((flexing the fact that im in ED)))</p>
+             <p class="likes">i like <b>azure latch</b> (i suck at it)</p>
+             <p class="likes">i LOVE <b>making avatars</b> (IF YOU ASK ME ABOUT THEM I MIGHT ASWELL JUST FALL IN LOVE WITH YOU)</p>
+             <p class="likes">i LOVE <b>frieren</b> (I GOT A FERN AND FRIEREN FIGURINE AND A HIMMEL PLUSHIE KEYCHAIN) ((i havent read the manga))</p>
+             <p class="likes">i LOVE <b>apothecary diaries</b> (I WANT TO BUY SOME MERCH TOO ONCE IM NOT AS BROKE AS RIGHT NOW) ((i havent read the manga))</p>
+             <p class="likes">i LOVE <b>KIKUO</b> (THE ONLY VOCALOID PRODUCER ALONGSIDE R-906 THAT I GENUINELY LOVE, LISTEN TO THE MUSIC THAT I EMBEDED ON THE VERY BOTTOM OF THE PAGE PLS)</p>
+             <p class="likes">i like <b>jjk</b> (ive read the manga)</p>
+             <p class="likes">i like <b>mia</b> (ive read the manga) ((i regret reading the manga)) (((everyday i pray that the mangaka gets arrested because what the FUCK)))</p>
+             <p class="likes">i like <b>the binding of isaac</b> (i got dead god)</p>
+             <p class="likes">i like <b>cookie clicker</b> (i got 93% of the achievements)</p>
+             <p class="likes">i like <b>project moon</b> (100%'d library of ruina, havent played canto 10 yet because im too lazy, DNI IF YOURE ONE OF <B>THOSE</B> PM FANS.)\
+             <p class="likes">i used to play <b>deepwoken</b> (the games just too ass to play it, i miss prime verse 2 deep)</p>
+             <p>if you ask anything about my interests ill be <b>ultra</b>-<b>mega</b>-<b>steamhappy</b> jsyk</p>
+        <h1 class="header" id="stick">message/contact me ! ! !</h1>
+             <form id="myForm" class="form">
+                <label><p>write in the box bellow!!! itll put your message on the bottom of the page, and ill be able to read/respond to it there!!!</p></label>
+                <input id="myInput" type="text" class="form">
+                <button type="submit" style="padding: 0vw 45vw;">send your beautiful message ! ! !</button>
+             </form>
+             <p>or you could contact me on <b>instagram</b>, <b>discord</b> and <b>youtube</b> (if you want to, for whatever reason???)</p>
+             <p>i have the same username everywhere (<b>staserical</b>)</p>
+        <h1 class="header" id="stick">messages from above! ! !</h1>
+<div id="customBoard"></div>
+
+<style>
+  #customBoard {
+    border: 2px solid skyblue;
+    padding: 15px;
+    max-height: 400px;
+    overflow-y: auto;
+  }
+  .message-item {
+    border-bottom: 1px dashed #ccc;
+    padding: 10px 0;
+  }
+  .message-date {
+    font-size: 0.8em;
+    color: gray;
+  }
+</style>
+
+<script>
+  const WORKER_URL = "https://messageboard.staserical.workers.dev/";
+  const GITHUB_API = "https://github.com";
+
+  const form = document.getElementById("myForm");
+  const input = document.getElementById("myInput");
+  const board = document.getElementById("customBoard");
+
+  // 1. Read & display messages directly from your GitHub Issue #1
+  async function loadMessages() {
+    const res = await fetch(GITHUB_API);
+    const comments = await res.json();
+    board.innerHTML = "";
+
+    // Reverse so newest messages show at the top
+    comments.reverse().forEach(comment => {
+      const item = document.createElement("div");
+      item.className = "message-item";
+
+      const date = document.createElement("div");
+      date.className = "message-date";
+      date.textContent = new Date(comment.created_at).toLocaleDateString();
+
+      const text = document.createElement("div");
+      text.className = "message-text";
+      text.textContent = comment.body; // Safe plain-text rendering
+
+      item.appendChild(date);
+      item.appendChild(text);
+      board.appendChild(item);
+    });
+  }
+
+  // 2. Send new message from your input box to your Worker -> GitHub
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const message = input.value;
+    input.disabled = true;
+
+    await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
+
+    input.value = "";
+    input.disabled = false;
+    loadMessages(); // Refresh the board immediately
+  });
+
+  // Load existing messages when page opens
+  loadMessages();
+</script>
+
+        <h1 class="header" id="stick">people that i fw HEAVY ! ! !</h1>
+             <p>and just so you know, if youre not on here does NOT mean that youre not a friend 2 me 🥺</p>
+             <p class="friends"><b>wolfo</b></p>
+             <p class="friends"><b>gernasj</b></p>
+             <p class="friends"><b>sonarous</b></p>
+             <p class="friends"><b>snuz</b></p>
+             <p class="friends"><b>fade</b></p>
+             <p class="friends"><b>sylph</b></p>
+             <p class="friends"><b>jikfou</b></p>
+             <p class="friends"><b>zane</b></p>
+             <p class="friends"><b>onyx</b></p>
+             <p class="friends"><b>jojo</b></p>
+             <p class="friends"><b>blastix</b></p>
+             <p>and quite literally <b>everybody else</b> that i know ! ! !</p>
     </main>
     <aside>
         <img src="cloudsbg.gif" style="width: 1cm; height: 50cm; object-fit:cover">

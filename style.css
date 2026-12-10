@@ -10,7 +10,7 @@ header {
     grid-row: 1;
 }
 
-h1 {
+.header {
     margin: 0;
     text-align: center;
     font-size: 2em;
@@ -19,6 +19,30 @@ h1 {
     text-shadow: 2px 2px 2px white;
     background-image: url('cloudsbg.gif');
     background-size: 50cm;
+}
+#stick{
+    position:sticky;
+    top:0;
+}
+.likes{
+    text-align:left;
+    padding: 2px;
+    padding-left: 5cm;
+}
+
+.dni {
+    margin: 0;
+    text-align: center;
+    font-size: 2em;
+    font-family: 'Courier New', Courier, monospace;
+    color: #f37a7d;
+    text-shadow: 2px 2px 2px white;
+    background-image: url('redcloudsbg.gif');
+    background-size: 50cm;
+}
+.form {
+    padding: 1.5vw;
+    width: 90vw;
 }
 
 aside {
@@ -44,5 +68,12 @@ p {
     font-size: 1em;
     font-family: 'Courier New', Courier, monospace;
     color: skyblue;
+    text-shadow: 2px 2px 2px white;
+}
+.criteria {
+    text-align: center;
+    font-size: 1em;
+    font-family: 'Courier New', Courier, monospace;
+    color: #f37a7d;
     text-shadow: 2px 2px 2px white;
 }
