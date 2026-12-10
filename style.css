@@ -90,7 +90,7 @@ p {
 }
 .play{
     position:fixed;
-    margin-top:85vh;
-    margin-left: 85vw;        
+    top:90vh;
+    left: 87vw;        
     z-index: 225  
 }
