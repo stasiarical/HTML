@@ -96,3 +96,21 @@ p {
     left: 87vw;        
     z-index: 225  
 }
+.commentbox{
+    font-family: 'Courier New', Courier, monospace;
+    border-color: skyblue;
+    border-style: dotted;
+    background-color: white;
+    text-shadow: white 2px 2px 2px;
+    vertical-align:middle;
+    color: skyblue;
+}
+.commentbutton{
+    font-family: 'Courier New', Courier, monospace;
+    border-color: skyblue;
+    border-style: dotted;
+    background-color: white;
+    text-shadow: white 2px 2px 2px;
+    color: skyblue;
+    vertical-align:middle;
+}
