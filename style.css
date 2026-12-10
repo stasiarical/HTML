@@ -79,7 +79,7 @@ p {
     color: #f37a7d;
     text-shadow: 2px 2px 2px white;
 }
-textarea {
+#myInput {
   width: 84vw;
   height: 1vw;
   resize: none;
