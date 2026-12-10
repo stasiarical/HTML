@@ -81,12 +81,14 @@ p {
 }
 .bgm{
     font-family: 'Courier New', Courier, monospace;
-    border-color: skyblue;
+    border-color: #f37a7d;
     border-style: dotted;
     background-color: white;
     text-shadow: white 2px 2px 2px;
-    color: skyblue;
     
+}
+.playtext{
+    color: #f37a7d;
 }
 .play{
     position:fixed;
