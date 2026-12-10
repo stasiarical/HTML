@@ -33,18 +33,18 @@
              <p class="likes">i like <b>project moon</b> (100%'d library of ruina, havent played canto 10 yet because im too lazy, DNI IF YOURE ONE OF <B>THOSE</B> PM FANS.)\
              <p class="likes">i used to play <b>deepwoken</b> (the games just too ass to play it, i miss prime verse 2 deep)</p>
              <p>if you ask anything about my interests ill be <b>ultra</b>-<b>mega</b>-<b>steamhappy</b> jsyk</p>
-        <h1 class="header" id="stick">message/contact me ! ! !</h1>
-             <form id="myForm" class="form">
-                <label><p>write in the box bellow!!! itll put your message on the bottom of the page, and ill be able to read/respond to it there!!!</p></label>
-                <input id="myInput" type="text" class="form">
-                <button class="button" type="submit">send your beautiful message ! ! !</button>
-             </form>
-             <p>or you could contact me on <b>instagram</b>, <b>discord</b> and <b>youtube</b> (if you want to, for whatever reason???)</p>
+        <h1 class="header" id="stick">contact me ! ! !</h1>
+             <p>you can contact me on <b>instagram</b>, <b>discord</b>, <b>mail (<a href="hellomitchen@gmail.com">hellomitchen@gmail.com</a></b> and <b>youtube</b> (if you want to, for whatever reason???) OR you could message me bellow!</p>
              <p>i have the same username everywhere (<b>staserical</b>)</p>
-        <h1 class="header" id="stick">messages from above! ! !</h1>
+        <h1 class="header" id="stick">message me ! ! ! (everyone will see ur message)</h1>
+<form id="myForm">
+  <textarea id="myInput" placeholder="write something awesome" required style="padding: 0vw 35vw;"></textarea>
+  <button type="submit">submit ur awesome message</button>
+</form>
 <div id="customBoard"></div>
 
 <style>
+
   #customBoard {
     border: 2px solid skyblue;
     padding: 15px;
@@ -52,12 +52,12 @@
     overflow-y: auto;
   }
   .message-item {
-    border-bottom: 1px dashed #ccc;
+    border-bottom: 1px dashed skyblue;
     padding: 10px 0;
   }
   .message-date {
     font-size: 0.8em;
-    color: gray;
+    color: skyblue;
   }
 </style>
 
@@ -69,13 +69,13 @@
   const input = document.getElementById("myInput");
   const board = document.getElementById("customBoard");
 
-  // 1. Read & display messages directly from your GitHub Issue #1
+
   async function loadMessages() {
     const res = await fetch(GITHUB_API);
     const comments = await res.json();
     board.innerHTML = "";
 
-    // Reverse so newest messages show at the top
+
     comments.reverse().forEach(comment => {
       const item = document.createElement("div");
       item.className = "message-item";
@@ -86,7 +86,7 @@
 
       const text = document.createElement("div");
       text.className = "message-text";
-      text.textContent = comment.body; // Safe plain-text rendering
+      text.textContent = comment.body;
 
       item.appendChild(date);
       item.appendChild(text);
@@ -94,7 +94,6 @@
     });
   }
 
-  // 2. Send new message from your input box to your Worker -> GitHub
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const message = input.value;
@@ -108,13 +107,11 @@
 
     input.value = "";
     input.disabled = false;
-    loadMessages(); // Refresh the board immediately
+    loadMessages();
   });
 
-  // Load existing messages when page opens
   loadMessages();
 </script>
-
         <h1 class="header" id="stick">people that i fw HEAVY ! ! !</h1>
              <p>and just so you know, if youre not on here does NOT mean that youre not a friend 2 me 🥺</p>
              <p class="friends"><b>wolfo</b></p>

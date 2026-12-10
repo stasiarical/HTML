@@ -41,11 +41,10 @@ header {
     background-size: 50cm;
 }
 .form {
-    padding: 1.5vw;
-    width: 25cm;
+    padding: 0vw 5vw 0vw;
 }
 .button {
-    width: 26.5cm;
+    width: 0vw 5vw 0vw;
 }
 
 aside {
