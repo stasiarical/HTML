@@ -42,7 +42,10 @@ header {
 }
 .form {
     padding: 1.5vw;
-    width: 90vw;
+    width: 25cm;
+}
+.button {
+    width: 26.5cm;
 }
 
 aside {
